@@ -62,21 +62,7 @@ int main()
 
     printf("part 1: %d\n", totalDistance);
 
-    int frequencies[6] = {0};
-    for (int i = 0; i < instructionCount; i++)
-    {
-        frequencies[program[i]]++;
-    }
-
-    int rearrangedDistance = 1;
-
-    for (int i = 0; i < 6; i++)
-    {
-        rearrangedDistance += frequencies[i] * 6 - 1;
-
-        printf("%d\n", frequencies[i]);
-
-    }
+    int rearrangedDistance = instructionCount * 6 - 5;
 
     printf("part 2: %d\n", rearrangedDistance);
 
