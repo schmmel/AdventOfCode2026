@@ -1,46 +1,52 @@
 #include <stdio.h>
 
-#define INSTRUCTIONCOUNT 1002
+#define MAXLENGTH 2000
 
 int main()
 {
     FILE *fptr = fopen("input.txt", "r");
 
-    int program[INSTRUCTIONCOUNT] = {0};
+    int program[MAXLENGTH] = {0};
 
-    char programBuffer[2000];
+    char programBuffer[MAXLENGTH];
     fgets(programBuffer, sizeof(programBuffer), fptr);
 
-    for (int i = 0; i < INSTRUCTIONCOUNT; i++)
+    int instructionCount = -1;
+    int reading = 1;
+
+    while (reading)
     {
-        switch (programBuffer[i])
+        instructionCount++;
+        switch (programBuffer[instructionCount])
         {
             case 'r':
-                program[i] = 0;
+                program[instructionCount] = 0;
                 break;
             case 'o':
-                program[i] = 1;
+                program[instructionCount] = 1;
                 break;
             case 'y':
-                program[i] = 2;
+                program[instructionCount] = 2;
                 break;
             case 'g':
-                program[i] = 3;
+                program[instructionCount] = 3;
                 break;
             case 'b':
-                program[i] = 4;
+                program[instructionCount] = 4;
                 break;
             case 'v':
-                program[i] = 5;
+                program[instructionCount] = 5;
+                break;
+            case '\n':
+                reading = 0;
                 break;
         }
-        // printf("%d", program[i]);
     }
 
     int totalDistance = 0;
     int currentPos = 0;
 
-    for (int i = 0; i < INSTRUCTIONCOUNT; i++)
+    for (int i = 0; i < instructionCount; i++)
     {
         int delta = program[i] - currentPos;
         currentPos = program[i];
@@ -57,31 +63,18 @@ int main()
     printf("part 1: %d\n", totalDistance);
 
     int frequencies[6] = {0};
-    for (int i = 0; i < INSTRUCTIONCOUNT; i++)
+    for (int i = 0; i < instructionCount; i++)
     {
         frequencies[program[i]]++;
     }
 
     int rearrangedDistance = 1;
 
-    for (int i = 6; i > 0; i--)
+    for (int i = 0; i < 6; i++)
     {
-        int j = i;
-        if (i == 6)
-        {
-            j = 0;
-        }
+        rearrangedDistance += frequencies[i] * 6 - 1;
 
-        if (frequencies[j] > 0)
-        {
-            rearrangedDistance += frequencies[j] * 6 - 1;
-        }
-
-        if (frequencies[j-1] == 0 && i > 1) {
-            rearrangedDistance -= 1;
-        }
-
-        printf("%d\n", frequencies[j]);
+        printf("%d\n", frequencies[i]);
 
     }
 
