@@ -78,7 +78,7 @@ int main()
                         {
                             int d1 = k - i;
                             int d2 = l - j;
-                            
+
                             if (i + d2 < MAPSIZE &&
                                 i + d2 >= 0 &&
                                 j - d1 < MAPSIZE &&
@@ -95,18 +95,6 @@ int main()
                             }
                         }
                     }
-                    // if (map[k][j])
-                    // {
-                    //     int delta = k - i;
-
-                    //     if (j + delta < MAPSIZE)
-                    //     {
-                    //         if (map[i][j + delta] && map[k][j + delta])
-                    //         {
-                    //             totalSquaresPart2++;
-                    //         }
-                    //     }
-                    // }
                 }
             }
         }
