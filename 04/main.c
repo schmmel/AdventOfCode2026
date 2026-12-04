@@ -50,20 +50,6 @@ int checkLongSequence(int sequence[4096], int sequenceLength)
     return 1;
 }
 
-// int checkSequence(int barcodeId, int sequence[4096], int sequenceLength)
-// {
-//     for (int i = 0; i < barcodeLength[barcodeId]; i++)
-//     {
-//         if (barcode[barcodeId][i] != 9 &&
-//             barcode[barcodeId][i] != sequence[i % sequenceLength])
-//         {
-//             return 0;
-//         }
-//     }
-
-//     return 1;
-// }
-
 int main()
 {
     FILE *fptr = fopen("input.txt", "r");
