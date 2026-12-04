@@ -4,7 +4,6 @@
 
 int barcode[INPUTSIZE][16] = {0};
 int barcodeLength[INPUTSIZE] = {0};
-int barcodeOccurances[INPUTSIZE][6] = {0};
 
 int longBarcode[INPUTSIZE * 8] = {0};
 int longBarcodeLength = 0;
@@ -13,8 +12,15 @@ int checkSequence(int barcodeId, int sequence[4096], int sequenceLength)
 {
     for (int i = 0; i < barcodeLength[barcodeId]; i++)
     {
-        if (barcode[barcodeId][i] != 9 &&
-            barcode[barcodeId][i] != sequence[i % sequenceLength])
+        if (barcode[barcodeId][i] == 9)
+        {
+            continue;
+        }
+
+        if (sequence[i % sequenceLength] == 9)
+        {
+            sequence[i % sequenceLength] = barcode[barcodeId][i];
+        } else if (sequence[i % sequenceLength] != barcode[barcodeId][i])
         {
             return 0;
         }
@@ -22,6 +28,41 @@ int checkSequence(int barcodeId, int sequence[4096], int sequenceLength)
 
     return 1;
 }
+
+int checkLongSequence(int sequence[4096], int sequenceLength)
+{
+    for (int i = 0; i < longBarcodeLength; i++)
+    {
+        if (longBarcode[i] == 9)
+        {
+            continue;
+        }
+
+        if (sequence[i % sequenceLength] == 9)
+        {
+            sequence[i % sequenceLength] = longBarcode[i];
+        } else if (sequence[i % sequenceLength] != longBarcode[i])
+        {
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
+// int checkSequence(int barcodeId, int sequence[4096], int sequenceLength)
+// {
+//     for (int i = 0; i < barcodeLength[barcodeId]; i++)
+//     {
+//         if (barcode[barcodeId][i] != 9 &&
+//             barcode[barcodeId][i] != sequence[i % sequenceLength])
+//         {
+//             return 0;
+//         }
+//     }
+
+//     return 1;
+// }
 
 int main()
 {
@@ -46,32 +87,26 @@ int main()
                 case 'r':
                     barcode[i][barcodeLength[i]++] = 0;
                     longBarcode[longBarcodeLength++] = 0;
-                    barcodeOccurances[i][0] = 1;
                     break;
                 case 'o':
                     barcode[i][barcodeLength[i]++] = 1;
                     longBarcode[longBarcodeLength++] = 1;
-                    barcodeOccurances[i][1] = 1;
                     break;
                 case 'y':
                     barcode[i][barcodeLength[i]++] = 2;
                     longBarcode[longBarcodeLength++] = 2;
-                    barcodeOccurances[i][2] = 1;
                     break;
                 case 'g':
                     barcode[i][barcodeLength[i]++] = 3;
                     longBarcode[longBarcodeLength++] = 3;
-                    barcodeOccurances[i][3] = 1;
                     break;
                 case 'b':
                     barcode[i][barcodeLength[i]++] = 4;
                     longBarcode[longBarcodeLength++] = 4;
-                    barcodeOccurances[i][4] = 1;
                     break;
                 case 'v':
                     barcode[i][barcodeLength[i]++] = 5;
                     longBarcode[longBarcodeLength++] = 5;
-                    barcodeOccurances[i][5] = 1;
                     break;
                 case '\n':
                     reading = 0;
@@ -79,150 +114,53 @@ int main()
             }
         }
 
-        for (int j = 0; j < barcodeLength[i]; j++)
-        {
-            printf("%d", barcode[i][j]);
-        }
-        printf(" %d\n", barcodeLength[i]);
+        // for (int j = 0; j < barcodeLength[i]; j++)
+        // {
+        //     printf("%d", barcode[i][j]);
+        // }
+        // printf(" %d\n", barcodeLength[i]);
     }
 
     int totalInstructions = 0;
+    int sequence[4096];
 
     for (int i = 0; i < INPUTSIZE; i++)
     {
-        int minimumInstructions = 0;
-
-        int sequence[barcodeLength[i]];
-
         // sequence cant be longer than barcode
-        for (int j = 0; j < barcodeLength[i]; j++)
+        for (int length = 1; length <= barcodeLength[i]; length++)
         {
-            
-        }
-
-
-        int uniqueInstructions = 0;
-        for (int j = 0; j < 6; j++)
-        {
-            if (barcodeOccurances[i][j])
+            for (int j = 0; j < length; j++)
             {
-                uniqueInstructions++;
-            }
-        }
-        // printf("%d\n", uniqueInstructions);
-
-        if (uniqueInstructions == 0)
-        {
-            totalInstructions += 1;
-        } else 
-        {
-            int shortestSequence = 8;
-            int sequence[8];
-            for (int j = 0; j < 6; j++)
-            {
-                if (barcodeOccurances[i][j] &&
-                    shortestSequence > 1)
-                {
-                    sequence[0] = j;
-                    // printf("%d\n", checkSequence(i, sequence, 1));
-                    if (checkSequence(i, sequence, 1))
-                    {
-                        shortestSequence = 1;
-                    } else
-                    {
-                        for (int k = 0; k < 6; k++)
-                        {
-                            if (barcodeOccurances[i][k] &&
-                                shortestSequence > 2)
-                            {
-                                sequence[1] = k;
-                                if (checkSequence(i, sequence, 2))
-                                {
-                                    shortestSequence = 2;
-                                } else
-                                {
-                                    for (int l = 0; l < 6; l++)
-                                    {
-                                        if (barcodeOccurances[i][l] &&
-                                            shortestSequence > 3)
-                                        {
-                                            sequence[2] = l;
-                                            if (checkSequence(i, sequence, 3))
-                                            {
-                                                shortestSequence = 3;
-                                            } else
-                                            {
-                                                for (int m = 0; m < 6; m++)
-                                                {
-                                                    if (barcodeOccurances[i][m] &&
-                                                        shortestSequence > 4)
-                                                    {
-                                                        sequence[3] = m;
-                                                        if (checkSequence(i, sequence, 4))
-                                                        {
-                                                            shortestSequence = 4;
-                                                        } else
-                                                        {
-                                                            for (int n = 0; n < 6; n++)
-                                                            {
-                                                                if (barcodeOccurances[i][n] &&
-                                                                    shortestSequence > 5)
-                                                                {
-                                                                    sequence[4] = n;
-                                                                    if (checkSequence(i, sequence, 5))
-                                                                    {
-                                                                        shortestSequence = 5;
-                                                                    } else
-                                                                    {
-                                                                        for (int o = 0; o < 6; o++)
-                                                                        {
-                                                                            if (barcodeOccurances[i][o] &&
-                                                                                shortestSequence > 6)
-                                                                            {
-                                                                                sequence[5] = o;
-                                                                                if (checkSequence(i, sequence, 6))
-                                                                                {
-                                                                                    shortestSequence = 6;
-                                                                                } else
-                                                                                {
-                                                                                    for (int p = 0; p < 6; p++)
-                                                                                    {
-                                                                                        if (barcodeOccurances[i][p] &&
-                                                                                            shortestSequence > 7)
-                                                                                        {
-                                                                                            sequence[6] = p;
-                                                                                            if (checkSequence(i, sequence, 7))
-                                                                                            {
-                                                                                                shortestSequence = 7;
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                sequence[j] = 9;
             }
 
-            totalInstructions += shortestSequence;
+            if (checkSequence(i, sequence, length))
+            {
+                totalInstructions += length;
+                break;
+            }
         }
     }
 
     printf("part 1: %d\n", totalInstructions);
 
+    int longInstruction = 0;
 
+    for (int length = 1; length <= longBarcodeLength; length++)
+    {
+        for (int j = 0; j < length; j++)
+        {
+            sequence[j] = 9;
+        }
+
+        if (checkLongSequence(sequence, length))
+        {
+            longInstruction = length;
+            break;
+        }
+    }
+
+    printf("part 2: %d\n", longInstruction);
 
     return 0;
 }
