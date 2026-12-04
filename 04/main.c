@@ -2,18 +2,19 @@
 
 #define INPUTSIZE 4003
 
+int barcode[INPUTSIZE][16] = {0};
 int barcodeLength[INPUTSIZE] = {0};
 int barcodeOccurances[INPUTSIZE][6] = {0};
-int barcodes[INPUTSIZE][16] = {0};
+
 int longBarcode[INPUTSIZE * 8] = {0};
 int longBarcodeLength = 0;
 
-int checkSequence(int barcodeId, int sequence[8], int sequenceLength)
+int checkSequence(int barcodeId, int sequence[4096], int sequenceLength)
 {
     for (int i = 0; i < barcodeLength[barcodeId]; i++)
     {
-        if (barcodes[barcodeId][i] != 9 &&
-            barcodes[barcodeId][i] != sequence[i % sequenceLength])
+        if (barcode[barcodeId][i] != 9 &&
+            barcode[barcodeId][i] != sequence[i % sequenceLength])
         {
             return 0;
         }
@@ -39,36 +40,36 @@ int main()
             switch (lineBuffer[barcodeLength[i]])
             {
                 case '?':
-                    barcodes[i][barcodeLength[i]++] = 9;
+                    barcode[i][barcodeLength[i]++] = 9;
                     longBarcode[longBarcodeLength++] = 9;
                     break;
                 case 'r':
-                    barcodes[i][barcodeLength[i]++] = 0;
+                    barcode[i][barcodeLength[i]++] = 0;
                     longBarcode[longBarcodeLength++] = 0;
                     barcodeOccurances[i][0] = 1;
                     break;
                 case 'o':
-                    barcodes[i][barcodeLength[i]++] = 1;
+                    barcode[i][barcodeLength[i]++] = 1;
                     longBarcode[longBarcodeLength++] = 1;
                     barcodeOccurances[i][1] = 1;
                     break;
                 case 'y':
-                    barcodes[i][barcodeLength[i]++] = 2;
+                    barcode[i][barcodeLength[i]++] = 2;
                     longBarcode[longBarcodeLength++] = 2;
                     barcodeOccurances[i][2] = 1;
                     break;
                 case 'g':
-                    barcodes[i][barcodeLength[i]++] = 3;
+                    barcode[i][barcodeLength[i]++] = 3;
                     longBarcode[longBarcodeLength++] = 3;
                     barcodeOccurances[i][3] = 1;
                     break;
                 case 'b':
-                    barcodes[i][barcodeLength[i]++] = 4;
+                    barcode[i][barcodeLength[i]++] = 4;
                     longBarcode[longBarcodeLength++] = 4;
                     barcodeOccurances[i][4] = 1;
                     break;
                 case 'v':
-                    barcodes[i][barcodeLength[i]++] = 5;
+                    barcode[i][barcodeLength[i]++] = 5;
                     longBarcode[longBarcodeLength++] = 5;
                     barcodeOccurances[i][5] = 1;
                     break;
@@ -78,27 +79,28 @@ int main()
             }
         }
 
-        // trailing ?'s might as well not exist
-        for (int j = barcodeLength[i] - 1; j >= 0; j--)
+        for (int j = 0; j < barcodeLength[i]; j++)
         {
-            if (barcodes[i][j] == 9) {
-                barcodeLength[i]--;
-            } else {
-                break;
-            }
+            printf("%d", barcode[i][j]);
         }
-
-        // for (int j = 0; j < barcodeLength[i]; j++)
-        // {
-        //     printf("%d", barcodes[i][j]);
-        // }
-        // printf(" %d\n", barcodeLength[i]);
+        printf(" %d\n", barcodeLength[i]);
     }
 
     int totalInstructions = 0;
 
     for (int i = 0; i < INPUTSIZE; i++)
     {
+        int minimumInstructions = 0;
+
+        int sequence[barcodeLength[i]];
+
+        // sequence cant be longer than barcode
+        for (int j = 0; j < barcodeLength[i]; j++)
+        {
+            
+        }
+
+
         int uniqueInstructions = 0;
         for (int j = 0; j < 6; j++)
         {
@@ -220,7 +222,7 @@ int main()
 
     printf("part 1: %d\n", totalInstructions);
 
-    
+
 
     return 0;
 }
