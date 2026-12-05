@@ -130,104 +130,89 @@ int main()
     }
 
     // part 1
-    for (int i = 0; i < BUTTONCOUNT + 1; i++)
+    for (int i = 0; i < BUTTONCOUNT; i++)
     {
         int n1;
 
-        if (i == BUTTONCOUNT)
+        switch (buttons[i][0])
         {
-            reachableNumbers[0]++;
-        } else
+            case 0:
+                n1 = 0 * 10 + buttons[i][1];
+                break;
+            case 1:
+                n1 = 0 * buttons[i][1];
+                break;
+            case 2:
+                n1 = 0 / buttons[i][1];
+                break;
+            case 3:
+                n1 = replacer(0, buttons[i][1], buttons[i][2]);
+                break;
+            case 4:
+                n1 = octalize(0);
+                break;
+            case 5:
+                n1 = 0 / 10;
+                break;
+        }
+
+        reachableNumbers[n1]++;
+
+        for (int j = 0; j < BUTTONCOUNT; j++)
         {
-            switch (buttons[i][0])
+            int n2;
+
+            switch (buttons[j][0])
             {
                 case 0:
-                    n1 = 0 * 10 + buttons[i][1];
+                    n2 = n1 * 10 + buttons[j][1];
                     break;
                 case 1:
-                    n1 = 0 * buttons[i][1];
+                    n2 = n1 * buttons[j][1];
                     break;
                 case 2:
-                    n1 = 0 / buttons[i][1];
+                    n2 = n1 / buttons[j][1];
                     break;
                 case 3:
-                    n1 = replacer(0, buttons[i][1], buttons[i][2]);
+                    n2 = replacer(n1, buttons[j][1], buttons[j][2]);
                     break;
                 case 4:
-                    n1 = octalize(0);
+                    n2 = octalize(n1);
                     break;
                 case 5:
-                    n1 = 0 / 10;
+                    n2 = n1 / 10;
                     break;
             }
 
-            for (int j = 0; j < BUTTONCOUNT + 1; j++)
+            reachableNumbers[n2]++;
+            
+            for (int k = 0; k < BUTTONCOUNT; k++)
             {
-                int n2;
+                int n3;
 
-                if (j == BUTTONCOUNT)
+                switch (buttons[k][0])
                 {
-                    reachableNumbers[n1]++;
-                } else
-                {
-                    switch (buttons[j][0])
-                    {
-                        case 0:
-                            n2 = n1 * 10 + buttons[j][1];
-                            break;
-                        case 1:
-                            n2 = n1 * buttons[j][1];
-                            break;
-                        case 2:
-                            n2 = n1 / buttons[j][1];
-                            break;
-                        case 3:
-                            n2 = replacer(n1, buttons[j][1], buttons[j][2]);
-                            break;
-                        case 4:
-                            n2 = octalize(n1);
-                            break;
-                        case 5:
-                            n2 = n1 / 10;
-                            break;
-                    }
-                    
-                    for (int k = 0; k < BUTTONCOUNT + 1; k++)
-                    {
-                        int n3;
-
-                        if (k == BUTTONCOUNT)
-                        {
-                            reachableNumbers[n2]++;
-                            // printf("%d\n", n2);
-                        } else
-                        {
-                            switch (buttons[k][0])
-                            {
-                                case 0:
-                                    n3 = n2 * 10 + buttons[k][1];
-                                    break;
-                                case 1:
-                                    n3 = n2 * buttons[k][1];
-                                    break;
-                                case 2:
-                                    n3 = n2 / buttons[k][1];
-                                    break;
-                                case 3:
-                                    n3 = replacer(n2, buttons[k][1], buttons[k][2]);
-                                    break;
-                                case 4:
-                                    n3 = octalize(n2);
-                                    break;
-                                case 5:
-                                    n3 = n2 / 10;
-                                    break;
-                            }
-
-                            reachableNumbers[n3]++;
-                        }
-                    }
+                    case 0:
+                        n3 = n2 * 10 + buttons[k][1];
+                        break;
+                    case 1:
+                        n3 = n2 * buttons[k][1];
+                        break;
+                    case 2:
+                        n3 = n2 / buttons[k][1];
+                        break;
+                    case 3:
+                        n3 = replacer(n2, buttons[k][1], buttons[k][2]);
+                        break;
+                    case 4:
+                        n3 = octalize(n2);
+                        break;
+                    case 5:
+                        n3 = n2 / 10;
+                        break;
                 }
+
+                reachableNumbers[n3]++;
             }
         }
     }
