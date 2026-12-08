@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
+#include <stdint.h>
 
 char seed[16];
 int passwordStart;
@@ -50,19 +51,31 @@ int main()
     {
         printf("%c", tree[i]);
     }
-    printf("\npart 2: ");
+    printf("\n");
 
     long long part2PasswordStart = 100000000000000 + passwordStart;
+
+    // for (int i = 0; i < passwordLength; i++)
+    // {
+    //     long long p = part2PasswordStart - 1 + i;
+    //     long long root = (long long)sqrt(1 + 8 * p);
+    //     long long k = (root - 1) / 2;
+
+    //     long long remainder = p - k * (k + 1) / 2;
+
+    //     printf("%lld ", root / 2);
+    //     printf("%lld\n", remainder - );
+    // }
 
     for (int i = 0; i < passwordLength; i++) 
     {
         long long p = part2PasswordStart - 1 + i;
     
-        long long root = (long long)sqrt(1 + strlen(seed) * p) / 2;
+        long long root = (long long)sqrt(1 + 8 * p) / 2;
 
         for (long long step = root + 1; step > 0; step--) 
         {
-            long long previous_length = 8 + step * (step - 1) / 2;
+            long long previous_length = strlen(seed) + step * (step - 1) / 2;
 
             if (p >= previous_length)
             {
